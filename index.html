@@ -321,8 +321,10 @@
   .tl-year li a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;
     padding:9px 0;text-decoration:none;border-radius:6px}
   .tl-year li a:hover .tl-title{color:var(--gold)}
+  .tl-year li a:hover .tl-place{color:var(--muted)}
   .tl-date{flex:0 0 118px;color:var(--muted);font-size:14.5px}
-  .tl-title{font-size:16.5px;font-weight:500;transition:color .2s}
+  .tl-title{font-size:16.5px;font-weight:600;transition:color .2s}
+  .tl-place{color:var(--muted);font-size:14px;font-weight:400}
   @media(max-width:640px){
     .tl-year{grid-template-columns:1fr;gap:10px;padding:24px 0}
     .tl-y{display:flex;align-items:baseline;gap:14px}
@@ -1088,8 +1090,11 @@
         placeParts.forEach(function(p){ if(parts.indexOf(p)===-1)parts.push(p); });
         var district=placeParts[placeParts.length-1];
         if(parts.length===1&&parts[0]===district)parts.push(district);
+        var rest=parts.slice(1);
         return '<li><a href="#'+el.id+'"><span class="tl-date">'+dateTxt+'</span>'+
-          '<span class="tl-title">'+parts.join(', ')+'</span></a></li>';
+          '<span class="tl-title">'+parts[0]+
+          (rest.length?'<span class="tl-place">, '+rest.join(', ')+'</span>':'')+
+          '</span></a></li>';
       }).join('');
       var count=lang==='bn'?bnNum(years[y].length)+'টি ছবি'
         :years[y].length+(years[y].length===1?' photo':' photos');
