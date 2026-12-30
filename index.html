@@ -323,7 +323,6 @@
   .tl-year li a:hover .tl-title{color:var(--gold)}
   .tl-date{flex:0 0 118px;color:var(--muted);font-size:14.5px}
   .tl-title{font-size:16.5px;font-weight:500;transition:color .2s}
-  .tl-place{color:var(--muted);font-size:14.5px}
   @media(max-width:640px){
     .tl-year{grid-template-columns:1fr;gap:10px;padding:24px 0}
     .tl-y{display:flex;align-items:baseline;gap:14px}
@@ -1084,10 +1083,13 @@
         var dateTxt=lang==='bn'?bnNum(day)+' '+monthsBn[mon]:day+' '+monthsEn[mon];
         var title=el.querySelector('h3').getAttribute('data-'+lang);
         var place=el.querySelector('.place').getAttribute('data-'+lang).split('·')[0].trim();
-        var showPlace=title.indexOf(place.split(',')[0].trim())===-1;
+        var parts=title.split(',').map(function(s){return s.trim()});
+        var placeParts=place.split(',').map(function(s){return s.trim()});
+        placeParts.forEach(function(p){ if(parts.indexOf(p)===-1)parts.push(p); });
+        var district=placeParts[placeParts.length-1];
+        if(parts.length===1&&parts[0]===district)parts.push(district);
         return '<li><a href="#'+el.id+'"><span class="tl-date">'+dateTxt+'</span>'+
-          '<span class="tl-title">'+title+'</span>'+
-          (showPlace?'<span class="tl-place">'+place+'</span>':'')+'</a></li>';
+          '<span class="tl-title">'+parts.join(', ')+'</span></a></li>';
       }).join('');
       var count=lang==='bn'?bnNum(years[y].length)+'টি ছবি'
         :years[y].length+(years[y].length===1?' photo':' photos');
