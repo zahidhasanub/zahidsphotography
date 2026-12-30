@@ -278,15 +278,6 @@
   .filter-btn:hover{border-color:var(--gold);color:var(--ink)}
   .filter-btn.on{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:600}
 
-  /* share row */
-  .share-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .share-row .share-label{color:var(--muted);font-size:14px;margin-right:2px}
-  .share-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
-    color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13.5px;font-weight:500;
-    cursor:pointer;text-decoration:none;min-height:36px;transition:color .2s,border-color .2s}
-  .share-btn:hover{border-color:var(--gold);color:var(--ink)}
-  .share-btn svg{flex:none}
-
   /* lightbox */
   .lb{position:fixed;inset:0;z-index:90;background:rgba(5,13,8,.97);display:none;flex-direction:column}
   .lb.open{display:flex}
@@ -1084,45 +1075,6 @@
     document.documentElement.setAttribute('data-theme',next);
     document.documentElement.style.colorScheme=next;
     try{localStorage.setItem('zp-theme',next);}catch(e){}
-  });
-
-  /* ---------- share buttons on each photo post ---------- */
-  var SITE='https://zahidsphotography.pro.bd/';
-  var waSvg='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>';
-  var fbSvg='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8h3Z"/></svg>';
-  var linkSvg='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>';
-  allEntries.forEach(function(entry){
-    var fig=entry.querySelector('figure.ph');
-    var textDiv=entry.querySelector(':scope > div');
-    if(!fig||!textDiv)return;
-    var url=SITE+'#'+entry.id;
-    var title=fig.getAttribute('data-title-bn');
-    var row=document.createElement('div');
-    row.className='share-row';
-    row.innerHTML=
-      '<span class="share-label" data-bn="শেয়ার করুন" data-en="Share">শেয়ার করুন</span>'+
-      '<a class="share-btn" target="_blank" rel="noopener" aria-label="WhatsApp-এ শেয়ার করুন" href="https://wa.me/?text='+encodeURIComponent(title+' — জাহিদ ফটোগ্রাফি '+url)+'">'+waSvg+'<span>WhatsApp</span></a>'+
-      '<a class="share-btn" target="_blank" rel="noopener" aria-label="Facebook-এ শেয়ার করুন" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'">'+fbSvg+'<span>Facebook</span></a>'+
-      '<button class="share-btn copy-btn" type="button">'+linkSvg+'<span class="copy-label" data-bn="লিংক কপি" data-en="Copy link">লিংক কপি</span></button>';
-    textDiv.appendChild(row);
-    var copyBtn=row.querySelector('.copy-btn');
-    var copyLabel=row.querySelector('.copy-label');
-    copyBtn.addEventListener('click',function(){
-      function done(){
-        copyLabel.textContent=lang==='bn'?'কপি হয়েছে':'Copied';
-        setTimeout(function(){copyLabel.textContent=lang==='bn'?'লিংক কপি':'Copy link';},2000);
-      }
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(url).then(done,function(){fallback();});
-      }else fallback();
-      function fallback(){
-        var ta=document.createElement('textarea');
-        ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
-        document.body.appendChild(ta);ta.select();
-        try{document.execCommand('copy');done();}catch(e){}
-        ta.remove();
-      }
-    });
   });
 
   /* ---------- photo of the day ---------- */
